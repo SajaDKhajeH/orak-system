@@ -1,0 +1,16 @@
+---
+const { name } = Astro.props as { name: string };
+const paths: Record<string, string> = {
+  code: 'M34 18 15 32l19 14M46 18l19 14-19 14M42 51l8-38',
+  web: 'M12 18h48v32H12zM22 58h28M36 50v8M12 27h48',
+  mobile: 'M25 10h22v52H25zM31 17h10M33 55h6',
+  api: 'M15 24h18v18H15zM45 24h18v18H45zM30 48h18v14H30zM33 33h12M39 42v6',
+  database: 'M15 20c0-5 10-9 21-9s21 4 21 9-10 9-21 9-21-4-21-9Zm0 0v27c0 5 10 9 21 9s21-4 21-9V20M15 33c0 5 10 9 21 9s21-4 21-9',
+  arrow: 'M14 32h38M39 18l14 14-14 14',
+  spark: 'M38 8 43 27l19 5-19 5-5 19-5-19-19-5 19-5 5-19ZM58 48l3 10 10 3-10 3-3 10-3-10-10-3 10-3 3-10Z',
+};
+const d = paths[name] ?? paths.spark;
+---
+<svg class="icon" viewBox="0 0 76 76" fill="none" aria-hidden="true" focusable="false">
+  <path d={d} stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,101 @@
+---
+import Brand from '../components/Brand.astro';
+import { contactChannels, labels, localizedPath, siteConfig, type Locale } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  lang: Locale;
+  pageKey: string;
+  title: string;
+  description: string;
+  alternatePath?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown>;
+}
+
+const { lang, pageKey, title, description, alternatePath, noindex = false, structuredData } = Astro.props;
+const dir = lang === 'fa' ? 'rtl' : 'ltr';
+const t = labels[lang];
+const currentPath = Astro.url.pathname;
+const otherLang: Locale = lang === 'fa' ? 'en' : 'fa';
+const languagePath = alternatePath ?? localizedPath(otherLang, pageKey);
+const canonical = `${siteConfig.domain}${currentPath}`;
+const channels = contactChannels(lang);
+const navItems = [
+  ['home', t.nav.home], ['about', t.nav.about], ['services', t.nav.services], ['process', t.nav.process],
+  ['hafez', t.nav.hafez], ['blog', t.nav.blog], ['faq', t.nav.faq], ['contact', t.nav.contact],
+] as const;
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang === 'fa' ? 'fa-IR' : 'en'} href={canonical} />
+    <link rel="alternate" hreflang={otherLang === 'fa' ? 'fa-IR' : 'en'} href={`${siteConfig.domain}${languagePath}`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteConfig.domain}${localizedPath('fa', pageKey)}`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'fa' ? 'fa_IR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('orak-theme');
+        const preferred = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = preferred;
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'fa' ? 'رفتن به محتوای اصلی' : 'Skip to main content'}</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <Brand lang={lang} />
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label={t.menu} data-open-label={t.menu} data-close-label={t.closeMenu}>
+          <span></span><span></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label={lang === 'fa' ? 'ناوبری اصلی' : 'Primary navigation'}>
+          {navItems.filter(([key]) => key !== 'contact' || channels.length > 0).map(([key, label]) => (
+            <a href={localizedPath(lang, key)} aria-current={pageKey === key ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <div class="header-tools">
+          <a class="language-switch" href={languagePath} lang={otherLang} aria-label={lang === 'fa' ? 'Switch language to English' : 'تغییر زبان به فارسی'}>{t.language}</a>
+          <button class="theme-toggle" type="button" aria-label={t.theme} title={t.theme}>
+            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="footer-art" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <Brand lang={lang} />
+          <p>{t.footerLine}</p>
+        </div>
+        <div class="footer-links">
+          <div><h2>{t.servicesLabel}</h2><a href={localizedPath(lang, 'services')}>{t.nav.services}</a><a href={localizedPath(lang, 'process')}>{t.nav.process}</a><a href={localizedPath(lang, 'hafez')}>{t.nav.hafez}</a></div>
+          <div><h2>{t.legal}</h2><a href={localizedPath(lang, 'privacy')}>{lang === 'fa' ? 'حریم خصوصی' : 'Privacy policy'}</a><a href={localizedPath(lang, 'disclaimer')}>{lang === 'fa' ? 'سلب مسئولیت' : 'Disclaimer'}</a><a href={localizedPath(lang, 'faq')}>{t.nav.faq}</a></div>
+          {channels.length > 0 && <div><h2>{lang === 'fa' ? 'راه‌های ارتباطی' : 'Get in touch'}</h2>{channels.map((c) => <a href={c.href}>{c.label}</a>)}</div>}
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} ORAK SYSTEM</span><span>{siteConfig.tagline[lang]}</span></div>
+    </footer>
+    <script>
+      import '../scripts/ui.ts';
+    </script>
+  </body>
+</html>

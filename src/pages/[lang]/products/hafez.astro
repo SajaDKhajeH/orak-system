@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { bazaarDownloadUrl, content, hafezStatusLabel, siteConfig, type Locale, localizedPath } from '../../../data/site';
+
+export function getStaticPaths() { return [{ params: { lang: 'fa' } }, { params: { lang: 'en' } }]; }
+const lang = Astro.params.lang as Locale;
+const data = content[lang].hafez;
+const other: Locale = lang === 'fa' ? 'en' : 'fa';
+const title = `${data.title} — ORAK SYSTEM`;
+const description = data.lead;
+const downloadUrl = bazaarDownloadUrl();
+const structuredData = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: lang === 'fa' ? 'دیوان حافظ' : 'Hafez Divan', applicationCategory: 'Books', operatingSystem: 'Android', url: `${siteConfig.domain}${Astro.url.pathname}` };
+---
+<SiteLayout lang={lang} pageKey="hafez" title={title} description={description} alternatePath={localizedPath(other, 'hafez')} structuredData={structuredData}>
+  <main id="main" class="container page-content">
+    <section class="hafez-hero">
+      <div class="section-intro">
+        <p class="eyebrow">{lang === 'fa' ? 'محصول ORAK SYSTEM' : 'An ORAK SYSTEM product'}</p>
+        <h1>{data.title}</h1><p class="section-intro__lead">{data.lead}</p>
+        <span class="hafez-status">{hafezStatusLabel(lang)}</span>
+        {downloadUrl && <p><a class="button button--primary" href={downloadUrl} rel="external">{data.download}</a></p>}
+      </div>
+      <div class="hafez-emblem"><img src={siteConfig.products.hafez.logo} alt={lang === 'fa' ? 'نشان تصویری اپلیکیشن دیوان حافظ' : 'Hafez Divan app logo'} width="256" height="256" fetchpriority="high" /></div>
+    </section>
+    <section class="hafez-features" aria-label={lang === 'fa' ? 'امکانات برنامه' : 'App features'}>
+      {data.sections.map((section: readonly [string, readonly string[]]) => <article class="hafez-feature"><h2>{section[0]}</h2><ul>{section[1].map((item) => <li>{item}</li>)}</ul></article>)}
+    </section>
+    <section class="hafez-details">
+      <article class="info-card info-card--featured"><p class="eyebrow">{lang === 'fa' ? 'دسترسی' : 'Availability'}</p><h2>{data.freeTitle}</h2><p>{data.freeText}</p></article>
+      <article class="info-card"><p class="eyebrow">{lang === 'fa' ? 'خرید درون‌برنامه‌ای' : 'In-app purchases'}</p><h2>{data.purchaseTitle}</h2><p>{data.purchaseText}</p></article>
+      <article class="info-card"><p class="eyebrow">{lang === 'fa' ? 'داده‌های برنامه' : 'App data'}</p><h2>{data.privacyTitle}</h2><p>{data.privacyText}</p></article>
+      <article class="info-card"><p class="eyebrow">{lang === 'fa' ? 'دسترسی‌ها' : 'Permissions'}</p><h2>{data.accessTitle}</h2><p>{data.accessText}</p></article>
+      <article class="info-card"><p class="eyebrow">{lang === 'fa' ? 'منبع' : 'Source'}</p><h2>{lang === 'fa' ? 'گنجور' : 'Ganjoor'}</h2><p>{lang === 'fa' ? 'منبع متن شعرها و خوانش‌ها، پروژهٔ گنجور است' : 'Poetry text and recitations are sourced from the Ganjoor project'} (<a href="https://ganjoor.net" rel="external">ganjoor.net</a>).</p></article>
+    </section>
+  </main>
+</SiteLayout>

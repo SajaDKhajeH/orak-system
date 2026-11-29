@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SectionIntro from '../../components/SectionIntro.astro';
+import Icon from '../../components/Icon.astro';
+import { contactChannels, content, type Locale } from '../../data/site';
+
+export function getStaticPaths() {
+  const pageKeys = ['about', 'services', 'process', 'contact', 'faq', 'privacy', 'disclaimer'] as const;
+  return ['fa', 'en'].flatMap((lang) => pageKeys.map((page) => ({ params: { lang, page } })));
+}
+const lang = Astro.params.lang as Locale;
+const page = Astro.params.page as 'about' | 'services' | 'process' | 'contact' | 'faq' | 'privacy' | 'disclaimer';
+const c = content[lang] as Record<string, any>;
+const data = c[page];
+const titles: Record<string, string> = {
+  about: lang === 'fa' ? 'درباره ما' : 'About', services: lang === 'fa' ? 'خدمات نرم‌افزاری' : 'Software services',
+  process: lang === 'fa' ? 'فرایند همکاری' : 'How we work', contact: lang === 'fa' ? 'تماس با ما' : 'Contact',
+  faq: lang === 'fa' ? 'پرسش‌های متداول' : 'Frequently asked questions', privacy: lang === 'fa' ? 'سیاست حفظ حریم خصوصی' : 'Privacy policy',
+  disclaimer: lang === 'fa' ? 'سلب مسئولیت' : 'Disclaimer',
+};
+const descriptions: Record<string, string> = {
+  about: data.lead, services: data.lead, process: data.lead, contact: lang === 'fa' ? 'اطلاعات تماس رسمی ORAK SYSTEM.' : 'Official contact details for ORAK SYSTEM.',
+  faq: data.lead, privacy: data.lead, disclaimer: data.lead,
+};
+const channels = contactChannels(lang);
+const title = `${titles[page]} — ORAK SYSTEM`;
+---
+<SiteLayout lang={lang} pageKey={page} title={title} description={descriptions[page]}>
+  <main id="main" class="container page-content">
+    {page !== 'contact' && <SectionIntro title={data.title} lead={data.lead} />}
+
+    {page === 'about' && <>
+      <section class="cards-grid">
+        <article class="info-card info-card--featured"><p class="eyebrow">{lang === 'fa' ? 'فلسفه' : 'Philosophy'}</p><h2>{data.philosophyTitle}</h2><p>{data.philosophy}</p></article>
+        <article class="info-card"><p class="eyebrow">{lang === 'fa' ? 'مأموریت' : 'Mission'}</p><h2>{data.missionTitle}</h2><p>{data.mission}</p></article>
+      </section>
+      <section class="page-section page-section--tight"><div class="section-heading"><div><p class="eyebrow">{lang === 'fa' ? 'نگاه به آینده' : 'Looking ahead'}</p><h2>{data.visionTitle}</h2></div><p>{data.vision}</p></div></section>
+      <section class="page-section page-section--tight"><div class="section-heading"><div><p class="eyebrow">{lang === 'fa' ? 'اصول کاری' : 'Working principles'}</p><h2>{data.valuesTitle}</h2></div></div><div class="values-grid">{data.values.map((value: string[]) => <article class="value-card"><h3>{value[0]}</h3><p>{value[1]}</p></article>)}</div></section>
+    </>}
+
+    {page === 'services' && <>
+      <section class="service-detail-grid">{data.items.map((service: any, index: number) => <article class="service-detail"><span class="service-card__icon"><Icon name={service.icon} /></span><div><p class="eyebrow">0{index + 1}</p><h2>{service.title}</h2><p>{service.intro}</p><p><strong>{lang === 'fa' ? 'موارد استفاده: ' : 'Use cases: '}</strong>{service.use}</p><p><strong>{lang === 'fa' ? 'ارزش راهکار: ' : 'What it enables: '}</strong>{service.benefit}</p></div></article>)}</section>
+      <p class="notice">{data.pricing}</p>
+    </>}
+
+    {page === 'process' && <section class="timeline">{data.steps.map((step: string[], index: number) => <article class="timeline-item"><span class="timeline-number">{String(index + 1).padStart(2, '0')}</span><div><h2>{step[0]}</h2><p>{step[1]}</p></div></article>)}</section>}
+
+    {page === 'faq' && <section class="faq-list">{data.items.map((item: string[]) => <details class="faq-item"><summary>{item[0]}</summary><p>{item[1]}</p></details>)}</section>}
+
+    {(page === 'privacy' || page === 'disclaimer') && <section class="legal-copy">{data.body.map((item: string[]) => <article class="legal-section"><h2>{item[0]}</h2><p>{item[1]}</p></article>)}</section>}
+
+    {page === 'contact' && channels.length > 0 && <section class="page-section"><SectionIntro title={data.title} lead={data.lead} /><div class="contact-grid">{channels.map((item) => <a class="contact-link" href={item.href}>{item.label}</a>)}</div></section>}
+  </main>
+</SiteLayout>

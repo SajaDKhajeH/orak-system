@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { type Locale } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => {
+    const parts = post.id.split('/');
+    const lang = post.data.lang;
+    const slug = parts.at(-1)!.replace(/\.md$/, '');
+    return { params: { lang, slug }, props: { post } };
+  });
+}
+const { post } = Astro.props;
+const lang = post.data.lang as Locale;
+const { Content } = await render(post);
+const date = new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en-US', { dateStyle: 'long' }).format(post.data.publishedAt);
+---
+<SiteLayout lang={lang} pageKey="blog" title={`${post.data.title} — ORAK SYSTEM`} description={post.data.description} alternatePath={lang === 'fa' ? '/en/blog/' : '/fa/blog/'}>
+  <main id="main" class="container page-content">
+    <article>
+      <div class="section-intro"><p class="eyebrow">{lang === 'fa' ? 'وبلاگ ORAK SYSTEM' : 'ORAK SYSTEM journal'}</p><h1>{post.data.title}</h1><p class="section-intro__lead">{post.data.description}</p><p class="post-meta"><time datetime={post.data.publishedAt.toISOString()}>{date}</time>{post.data.updatedAt && <span>{lang === 'fa' ? 'به‌روزرسانی' : 'Updated'}: {new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en-US', { dateStyle: 'long' }).format(post.data.updatedAt)}</span>}</p></div>
+      <div class="post-body"><Content /></div>
+    </article>
+  </main>
+</SiteLayout>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" fill="none" role="img" aria-labelledby="title">
+  <title id="title">ORAK SYSTEM</title>
+  <path d="M48 5 88 28v40L48 91 8 68V28L48 5Z" stroke="#34D399" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M65 30H39c-7 0-11 4-11 10s4 9 11 9h18c7 0 11 4 11 10s-4 10-11 10H30" stroke="#D6AD60" stroke-width="6" stroke-linecap="square"/>
+  <path d="M48 5v16M88 28 74 36M8 68l14-8M48 91V75" stroke="#F0EEE8" stroke-width="2" opacity=".4"/>
+  <text x="112" y="53" fill="#F3F2EC" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="4">ORAK</text>
+  <text x="114" y="76" fill="#B2BDB8" font-family="Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="5.4">SYSTEM</text>
+</svg>
