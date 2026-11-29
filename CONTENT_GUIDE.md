@@ -34,7 +34,7 @@ draft: true
 
 ## فونت‌های محلی
 
-در مخزن فایل فونت نیست. در حال حاضر Vazirmatn و Inter فقط نام خانوادهٔ ترجیحی CSS هستند و مرورگر از fallback سیستمی استفاده می‌کند. پس از دریافت فایل‌های معتبر از مالک، آن‌ها را در `public/fonts/` قرار دهید و `@font-face` با مسیر `/fonts/<filename>` به ابتدای `src/styles/global.css` اضافه کنید؛ از CDN استفاده نکنید. فایل را با نامی که واقعاً اضافه شده ارجاع دهید.
+فایل‌های `Vazirmatn-Regular.ttf`، `Vazirmatn-SemiBold.ttf` و `Vazirmatn-Bold.ttf` برای فارسی استفاده می‌شوند. فونت Inter نیز از فایل‌های Regular، Medium، SemiBold، Bold و ExtraBold داخل `public/fonts/` بارگذاری می‌شود. همهٔ فونت‌ها self-hosted هستند؛ از CDN استفاده نکنید.
 
 ## تماس و شبکه‌های اجتماعی
 
