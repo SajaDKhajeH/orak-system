@@ -51,7 +51,6 @@ jobs:
 
       - name: Notify Telegram about successful deployment
         if: success()
-        continue-on-error: true
         shell: pwsh
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -90,11 +89,14 @@ jobs:
             $body.message_thread_id = $env:TELEGRAM_MESSAGE_THREAD_ID
           }
 
-          Invoke-RestMethod -Uri "https://api.telegram.org/bot$($env:TELEGRAM_BOT_TOKEN)/sendMessage" -Method Post -Body $body
+          try {
+            Invoke-RestMethod -Uri "https://api.telegram.org/bot$($env:TELEGRAM_BOT_TOKEN)/sendMessage" -Method Post -Body $body -ErrorAction Stop
+          } catch {
+            Write-Warning "Telegram notification failed. Check TELEGRAM_CHAT_ID and confirm the bot has access to the chat. $($_.Exception.Message)"
+          }
 
       - name: Notify Telegram about failed deployment
         if: failure()
-        continue-on-error: true
         shell: pwsh
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -133,4 +135,8 @@ jobs:
             $body.message_thread_id = $env:TELEGRAM_MESSAGE_THREAD_ID
           }
 
-          Invoke-RestMethod -Uri "https://api.telegram.org/bot$($env:TELEGRAM_BOT_TOKEN)/sendMessage" -Method Post -Body $body
+          try {
+            Invoke-RestMethod -Uri "https://api.telegram.org/bot$($env:TELEGRAM_BOT_TOKEN)/sendMessage" -Method Post -Body $body -ErrorAction Stop
+          } catch {
+            Write-Warning "Telegram notification failed. Check TELEGRAM_CHAT_ID and confirm the bot has access to the chat. $($_.Exception.Message)"
+          }
