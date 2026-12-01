@@ -21,6 +21,7 @@ const otherLang: Locale = lang === 'fa' ? 'en' : 'fa';
 const languagePath = alternatePath ?? localizedPath(otherLang, pageKey);
 const canonical = `${siteConfig.domain}${currentPath}`;
 const channels = contactChannels(lang);
+const cloudflareAnalyticsToken = 'ae132097d0b04781a1842c2163ecf57f';
 const navItems = [
   ['home', t.nav.home], ['about', t.nav.about], ['services', t.nav.services], ['process', t.nav.process],
   ['hafez', t.nav.hafez], ['blog', t.nav.blog], ['faq', t.nav.faq], ['contact', t.nav.contact],
@@ -49,6 +50,7 @@ const navItems = [
     <meta name="twitter:card" content="summary" />
     {noindex && <meta name="robots" content="noindex,follow" />}
     {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflareAnalyticsToken })}></script>
     <script is:inline>
       try {
         const saved = localStorage.getItem('orak-theme');
