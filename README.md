@@ -22,7 +22,7 @@ npm run preview
 - اصول کار عامل هوش مصنوعی و دستورات پروژه: [AGENTS.md](./AGENTS.md)
 - تغییر متن‌ها و ترجمه‌ها، افزودن محصول/مقاله، ورود اطلاعات تماس و شبکه‌های اجتماعی، و جایگزینی نشان یا فونت: [CONTENT_GUIDE.md](./CONTENT_GUIDE.md)
 - تغییر رنگ‌های برند: توکن‌های CSS در `src/styles/global.css`
-- افزودن نمونه‌کار واقعی یا نظر مشتری: فعلاً داده‌ای منتشر نمی‌شود؛ موارد لازم در [TODO.md](./TODO.md) آمده‌اند.
+- افزودن نمونه‌کار: [CONTENT_GUIDE.md](./CONTENT_GUIDE.md). نظر مشتری فعلاً منتشر نمی‌شود؛ موارد لازم در [TODO.md](./TODO.md) آمده‌اند.
 - فعال‌کردن لینک دانلود حافظ: `siteConfig.products.hafez.bazaarUrl` در `src/data/site.ts` فقط پس از دریافت مقصد رسمی.
 - سیاست دامنه، HTTPS و هدایت `/` به `/fa/`: [DEPLOYMENT.md](./DEPLOYMENT.md)
 - تصمیم‌های فنی پایدار: [DECISIONS.md](./DECISIONS.md)

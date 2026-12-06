@@ -25,7 +25,7 @@ const channels = contactChannels(lang);
 const requestCta = pageKey === 'project-request' ? null : { href: localizedPath(lang, 'project-request'), label: projectRequestCopy[lang].title };
 const cloudflareAnalyticsToken = 'ae132097d0b04781a1842c2163ecf57f';
 const navItems = [
-  ['home', t.nav.home], ['about', t.nav.about], ['services', t.nav.services], ['process', t.nav.process],
+  ['about', t.nav.about], ['services', t.nav.services], ['portfolio', t.nav.portfolio], ['process', t.nav.process],
   ['hafez', t.nav.hafez], ['blog', t.nav.blog], ['faq', t.nav.faq], ['contact', t.nav.contact],
 ] as const;
 ---
@@ -71,7 +71,7 @@ const navItems = [
         </button>
         <nav class="primary-nav" id="primary-nav" aria-label={lang === 'fa' ? 'ناوبری اصلی' : 'Primary navigation'}>
           {navItems.filter(([key]) => key !== 'contact' || channels.length > 0).map(([key, label]) => (
-            <a href={localizedPath(lang, key)} aria-current={pageKey === key ? 'page' : undefined}>{label}</a>
+            <a href={localizedPath(lang, key)} aria-current={pageKey === key ? 'page' : key === 'portfolio' && pageKey === 'mahya' ? 'true' : undefined}>{label}</a>
           ))}
         </nav>
         <div class="header-tools">
@@ -92,7 +92,7 @@ const navItems = [
           <p>{t.footerLine}</p>
         </div>
         <div class="footer-links">
-          <div><h2>{t.servicesLabel}</h2><a href={localizedPath(lang, 'services')}>{t.nav.services}</a><a href={localizedPath(lang, 'process')}>{t.nav.process}</a><a href={localizedPath(lang, 'hafez')}>{t.nav.hafez}</a></div>
+          <div><h2>{t.servicesLabel}</h2><a href={localizedPath(lang, 'services')}>{t.nav.services}</a><a href={localizedPath(lang, 'portfolio')}>{t.nav.portfolio}</a><a href={localizedPath(lang, 'process')}>{t.nav.process}</a><a href={localizedPath(lang, 'hafez')}>{t.nav.hafez}</a></div>
           <div><h2>{t.legal}</h2><a href={localizedPath(lang, 'privacy')}>{lang === 'fa' ? 'حریم خصوصی' : 'Privacy policy'}</a><a href={localizedPath(lang, 'disclaimer')}>{lang === 'fa' ? 'سلب مسئولیت' : 'Disclaimer'}</a><a href={localizedPath(lang, 'faq')}>{t.nav.faq}</a></div>
           {channels.length > 0 && <div><h2>{lang === 'fa' ? 'راه‌های ارتباطی' : 'Get in touch'}</h2>{channels.map((c) => <a href={c.href}>{c.label}</a>)}</div>}
         </div>

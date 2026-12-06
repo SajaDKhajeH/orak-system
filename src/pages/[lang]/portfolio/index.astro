@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SectionIntro from '../../../components/SectionIntro.astro';
+import PortfolioCards from '../../../components/PortfolioCards.astro';
+import { portfolio } from '../../../data/portfolio';
+import type { Locale } from '../../../data/site';
+
+export function getStaticPaths() { return [{ params: { lang: 'fa' } }, { params: { lang: 'en' } }]; }
+const lang = Astro.params.lang as Locale;
+const data = portfolio[lang];
+---
+<SiteLayout lang={lang} pageKey="portfolio" title={`${data.title} — ORAK SYSTEM`} description={data.lead}>
+  <main id="main" class="container page-content">
+    <SectionIntro title={data.title} lead={data.lead} />
+    <PortfolioCards lang={lang} />
+  </main>
+</SiteLayout>

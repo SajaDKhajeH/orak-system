@@ -25,17 +25,17 @@ type HafezStatus = 'awaiting-review' | 'available';
 
 export const paths: Record<string, string> = {
   home: '', about: 'about/', services: 'services/', process: 'process/', contact: 'contact/', 'project-request': 'project-request/',
-  hafez: 'products/hafez/', blog: 'blog/', faq: 'faq/', privacy: 'privacy/', disclaimer: 'disclaimer/',
+  portfolio: 'portfolio/', mahya: 'portfolio/mahya/', hafez: 'products/hafez/', blog: 'blog/', faq: 'faq/', privacy: 'privacy/', disclaimer: 'disclaimer/',
 };
 
 export const labels = {
   fa: {
-    nav: { home: 'خانه', about: 'درباره ما', services: 'خدمات', process: 'فرایند همکاری', hafez: 'اپلیکیشن حافظ', blog: 'وبلاگ', faq: 'پرسش‌های متداول', contact: 'تماس' },
+    nav: { home: 'خانه', about: 'درباره ما', services: 'خدمات', portfolio: 'نمونه‌کارها', process: 'فرایند همکاری', hafez: 'اپلیکیشن حافظ', blog: 'وبلاگ', faq: 'پرسش‌های متداول', contact: 'تماس' },
     theme: 'تغییر تم', language: 'English', menu: 'باز کردن منو', closeMenu: 'بستن منو',
     footerLine: 'فناوری برای ساختن آینده', legal: 'پیوندهای حقوقی', servicesLabel: 'خدمات', explore: 'بیشتر بدانید',
   },
   en: {
-    nav: { home: 'Home', about: 'About', services: 'Services', process: 'How we work', hafez: 'Hafez app', blog: 'Journal', faq: 'FAQ', contact: 'Contact' },
+    nav: { home: 'Home', about: 'About', services: 'Services', portfolio: 'Work', process: 'How we work', hafez: 'Hafez app', blog: 'Journal', faq: 'FAQ', contact: 'Contact' },
     theme: 'Toggle color theme', language: 'فارسی', menu: 'Open menu', closeMenu: 'Close menu',
     footerLine: 'Technology for the Future', legal: 'Legal', servicesLabel: 'Services', explore: 'Explore',
   },
