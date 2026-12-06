@@ -37,3 +37,18 @@ CSS variables در `src/styles/global.css` دو تم مستقل را تعریف 
 ## SEO
 
 `SiteLayout` metadata و alternates را تولید می‌کند؛ `@astrojs/sitemap` sitemap را در build می‌سازد و `public/robots.txt` دسترسی خزنده را اعلام می‌کند. JSON-LD فقط برای سازمان و اپلیکیشن، با فیلدهای محدود و بدون آدرس، تلفن، امتیاز یا ادعای انتشار درج می‌شود.
+
+## فرم ثبت درخواست پروژه
+
+صفحهٔ `src/pages/[lang]/project-request.astro` (کلید مسیر `project-request`) فرم را سمت سرور رندر می‌کند؛ هر سه بخش اختصاصی (وب‌سایت، ویندوز، اندروید) در HTML هستند و بخش‌های غیرفعال `hidden` و `disabled` می‌شوند.
+
+| مسیر | مسئولیت |
+| --- | --- |
+| `src/data/project-request.ts` | تعریف مرکزی فیلدها، گزینه‌ها (با شناسهٔ پایدار)، متن دوزبانه و تنظیم API |
+| `src/scripts/project-request/schema.ts` | نوع‌های مشترک و ثابت `OTHER` |
+| `src/scripts/project-request/logic.ts` | نرمال‌سازی، اعتبارسنجی و ساخت payload (بدون DOM) |
+| `src/scripts/project-request/api.ts` | تنها لایهٔ ارتباط با API؛ فقط پاسخ 2xx که `id` ارسال‌شده را برگرداند موفق است |
+| `src/scripts/project-request/form.ts` | اتصال به DOM، focus و aria-live |
+| `tests/` | تست‌های `node:test` برای logic و api (`npm run test`) |
+
+آدرس پایه با `PUBLIC_API_BASE_URL` در زمان build قابل تغییر است (پیش‌فرض `https://api.orak-system.ir`، مسیر `POST /project-requests`). شناسه‌های گزینه‌ها باید با `ProjectRequestCatalog.cs` در backend هم‌خوان بمانند. `clientRequestId` (UUID) کلید idempotency در بدنهٔ درخواست است، نه هدر، تا نیاز به preflight اضافه نشود؛ با ارسال مجدد همان محتوا درخواست دوباره ثبت نمی‌شود. اطلاعات فرم در مرورگر ذخیره یا log نمی‌شود.

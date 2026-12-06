@@ -2,7 +2,8 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import SectionIntro from '../../components/SectionIntro.astro';
 import Icon from '../../components/Icon.astro';
-import { contactChannels, content, type Locale } from '../../data/site';
+import { contactChannels, content, localizedPath, type Locale } from '../../data/site';
+import { projectRequestCopy } from '../../data/project-request';
 
 export function getStaticPaths() {
   const pageKeys = ['about', 'services', 'process', 'contact', 'faq', 'privacy', 'disclaimer'] as const;
@@ -41,6 +42,7 @@ const title = `${titles[page]} — ORAK SYSTEM`;
     {page === 'services' && <>
       <section class="service-detail-grid">{data.items.map((service: any, index: number) => <article class="service-detail"><span class="service-card__icon"><Icon name={service.icon} /></span><div><p class="eyebrow">0{index + 1}</p><h2>{service.title}</h2><p>{service.intro}</p><p><strong>{lang === 'fa' ? 'موارد استفاده: ' : 'Use cases: '}</strong>{service.use}</p><p><strong>{lang === 'fa' ? 'ارزش راهکار: ' : 'What it enables: '}</strong>{service.benefit}</p></div></article>)}</section>
       <p class="notice">{data.pricing}</p>
+      <p class="pr-cta"><a class="button button--primary" href={localizedPath(lang, 'project-request')}>{projectRequestCopy[lang].title}<Icon name="arrow" /></a></p>
     </>}
 
     {page === 'process' && <section class="timeline">{data.steps.map((step: string[], index: number) => <article class="timeline-item"><span class="timeline-number">{String(index + 1).padStart(2, '0')}</span><div><h2>{step[0]}</h2><p>{step[1]}</p></div></article>)}</section>}

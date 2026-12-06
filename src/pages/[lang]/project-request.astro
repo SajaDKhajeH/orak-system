@@ -1,0 +1,174 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SectionIntro from '../../components/SectionIntro.astro';
+import Icon from '../../components/Icon.astro';
+import { localizedPath, type Locale } from '../../data/site';
+import { deliveryTimes, projectRequestApi, projectRequestCopy, projectTypes, type ChoiceField } from '../../data/project-request';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fa' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Locale;
+const copy = projectRequestCopy[lang];
+const baseUrl = (import.meta.env.PUBLIC_API_BASE_URL || projectRequestApi.defaultBaseUrl).replace(/\/+$/, '');
+const typeIcons = { website: 'web', windows: 'code', android: 'mobile' } as const;
+
+// Everything the browser script needs. Ids and behaviour only; labels are already rendered in the markup.
+const clientConfig = {
+  lang,
+  endpoint: `${baseUrl}${projectRequestApi.path}`,
+  timeoutMs: projectRequestApi.timeoutMs,
+  deliveryIds: deliveryTimes.map((d) => d.id),
+  types: projectTypes.map((t) => ({
+    id: t.id,
+    label: t.label[lang],
+    fields: t.fields.map((f) => ({ key: f.key, control: f.control, required: f.required, otherKey: f.otherKey, options: f.options.map((op) => ({ id: op.id })) })),
+  })),
+  copy: { ...copy },
+};
+
+const title = `${copy.title} — ORAK SYSTEM`;
+const fieldId = (typeId: string, field: ChoiceField) => `pr-${typeId}-${field.key}`;
+---
+<SiteLayout lang={lang} pageKey="project-request" title={title} description={copy.lead}>
+  <main id="main" class="container page-content">
+    <SectionIntro title={copy.title} lead={copy.lead} />
+
+    <noscript><p class="notice">{lang === 'fa' ? 'برای ثبت درخواست، جاوااسکریپت باید فعال باشد.' : 'JavaScript is required to submit a project request.'}</p></noscript>
+
+    <div class="pr-shell">
+      <form class="pr-form" id="pr-form" novalidate autocomplete="on" aria-describedby="pr-alert">
+        <div class="pr-alert" id="pr-alert" role="alert"></div>
+
+        <fieldset class="pr-fieldset">
+          <legend>{copy.typeLegend}</legend>
+          <p class="pr-hint" id="pr-projectType-hint">{copy.typeHint}</p>
+          <div class="pr-field" data-key="projectType">
+            <div class="pr-types" aria-describedby="pr-projectType-hint pr-projectType-error">
+              {projectTypes.map((type) => (
+                <label class="pr-type">
+                  <input type="radio" name="projectType" value={type.id} />
+                  <span class="pr-card">
+                    <span class="service-card__icon pr-type__icon"><Icon name={typeIcons[type.id]} /></span>
+                    <span class="pr-type__text"><strong>{type.label[lang]}</strong><small>{type.summary[lang]}</small></span>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <p class="pr-error" id="pr-projectType-error" data-error-for="projectType" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="pr-body" id="pr-body" hidden disabled>
+          {projectTypes.map((type) => (
+            <fieldset class="pr-fieldset pr-details" data-type={type.id} hidden disabled>
+              <legend>{copy.detailsTitle} · {type.label[lang]}</legend>
+              {type.fields.map((field) => {
+                const id = fieldId(type.id, field);
+                const name = `${type.id}.${field.key}`;
+                return (
+                  <div class="pr-field" data-key={`details.${field.key}`}>
+                    {field.control === 'select' ? (
+                      <>
+                        <label class="pr-label" for={id}>{field.legend[lang]} {field.required ? <span class="pr-req">({copy.required})</span> : <span class="pr-opt">({copy.optional})</span>}</label>
+                        <select id={id} name={name} aria-required={field.required ? 'true' : undefined} aria-describedby={`${id}-error`}>
+                          <option value="">{copy.choose}</option>
+                          {field.options.map((op) => <option value={op.id}>{op.label[lang]}</option>)}
+                        </select>
+                      </>
+                    ) : (
+                      <fieldset class="pr-group" aria-describedby={`${id}-error`}>
+                        <legend class="pr-label">{field.legend[lang]} <span class="pr-opt">({copy.optional})</span></legend>
+                        <div class="pr-chips">
+                          {field.options.map((op) => (
+                            <label class="pr-chip">
+                              <input type={field.control === 'radio' ? 'radio' : 'checkbox'} name={name} value={op.id} />
+                              <span class="pr-chip__box">{op.label[lang]}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    )}
+                    {field.otherKey && (
+                      <div class="pr-other" data-other-for={field.key} hidden>
+                        <label class="pr-label" for={`${id}-other`}>{field.otherLabel?.[lang]}</label>
+                        <textarea id={`${id}-other`} name={`${type.id}.${field.otherKey}`} rows="2" maxlength={field.otherKey === 'featuresOther' ? 1000 : 300} aria-describedby={`${id}-other-error`}></textarea>
+                        <p class="pr-error" id={`${id}-other-error`} data-error-for={`details.${field.otherKey}`} hidden></p>
+                      </div>
+                    )}
+                    <p class="pr-error" id={`${id}-error`} data-error-for={`details.${field.key}`} hidden></p>
+                  </div>
+                );
+              })}
+            </fieldset>
+          ))}
+
+          <fieldset class="pr-fieldset">
+            <legend>{copy.applicantTitle}</legend>
+            <div class="pr-grid">
+              <div class="pr-field" data-key="fullName">
+                <label class="pr-label" for="pr-fullName">{copy.fullName} <span class="pr-req">({copy.required})</span></label>
+                <input id="pr-fullName" name="fullName" type="text" autocomplete="name" maxlength="120" aria-required="true" aria-describedby="pr-fullName-error" />
+                <p class="pr-error" id="pr-fullName-error" data-error-for="fullName" hidden></p>
+              </div>
+              <div class="pr-field" data-key="phone">
+                <label class="pr-label" for="pr-phone">{copy.phone} <span class="pr-req">({copy.required})</span></label>
+                <input id="pr-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="30" aria-required="true" aria-describedby="pr-phone-hint pr-phone-error" />
+                <p class="pr-hint" id="pr-phone-hint">{copy.phoneHint}</p>
+                <p class="pr-error" id="pr-phone-error" data-error-for="phone" hidden></p>
+              </div>
+              <div class="pr-field" data-key="budget">
+                <label class="pr-label" for="pr-budget">{copy.budget} <span class="pr-opt">({copy.optional})</span></label>
+                <input id="pr-budget" name="budget" type="text" inputmode="numeric" autocomplete="off" dir="ltr" maxlength="20" aria-describedby="pr-budget-hint pr-budget-error" />
+                <p class="pr-hint" id="pr-budget-hint">{copy.budgetHint}</p>
+                <p class="pr-error" id="pr-budget-error" data-error-for="budget" hidden></p>
+              </div>
+              <div class="pr-field" data-key="deliveryTime">
+                <label class="pr-label" for="pr-deliveryTime">{copy.delivery} <span class="pr-opt">({copy.optional})</span></label>
+                <select id="pr-deliveryTime" name="deliveryTime" aria-describedby="pr-deliveryTime-hint">
+                  <option value="">{copy.deliveryNone}</option>
+                  {deliveryTimes.map((d) => <option value={d.id}>{d.label[lang]}</option>)}
+                </select>
+                <p class="pr-hint" id="pr-deliveryTime-hint">{copy.deliveryHint}</p>
+              </div>
+            </div>
+            <div class="pr-field" data-key="description">
+              <label class="pr-label" for="pr-description">{copy.description} <span class="pr-opt">({copy.optional})</span></label>
+              <textarea id="pr-description" name="description" rows="5" maxlength="3000" aria-describedby="pr-description-hint pr-description-error"></textarea>
+              <p class="pr-hint" id="pr-description-hint">{copy.descriptionHint}</p>
+              <p class="pr-error" id="pr-description-error" data-error-for="description" hidden></p>
+            </div>
+          </fieldset>
+
+          <!-- Honeypot: hidden from people and assistive tech; bots tend to fill every input. -->
+          <div class="pr-trap" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <div class="pr-actions">
+            <p class="pr-privacy">{copy.privacyNote} <a href={localizedPath(lang, 'privacy')}>{copy.privacyLink}</a></p>
+            <button class="button button--primary pr-submit" type="submit" id="pr-submit" data-label={copy.submit} data-busy-label={copy.submitting}>
+              <span class="pr-submit__label">{copy.submit}</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <p class="pr-visually-hidden" id="pr-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="pr-success" id="pr-success" tabindex="-1" aria-labelledby="pr-success-title" hidden>
+        <span class="pr-success__mark" aria-hidden="true"><Icon name="spark" /></span>
+        <h2 id="pr-success-title">{copy.successTitle}</h2>
+        <p>{copy.success}</p>
+        <button class="button button--primary" type="button" id="pr-another">{copy.another}</button>
+      </section>
+    </div>
+
+    <script type="application/json" id="pr-config" set:html={JSON.stringify(clientConfig).replace(/</g, '\\u003c')}></script>
+  </main>
+</SiteLayout>
+
+<script>
+  import '../../scripts/project-request/form.ts';
+</script>

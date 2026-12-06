@@ -6,7 +6,7 @@ export const siteConfig = {
   contact: {
     phone: '',
     email: '',
-    telegram: '',
+    telegram: 'https://t.me/SajaDKhajeH',
     whatsapp: '',
     socials: [] as { label: string; url: string }[],
   },
@@ -24,7 +24,7 @@ export type PageKey = 'about' | 'services' | 'process' | 'contact' | 'faq' | 'pr
 type HafezStatus = 'awaiting-review' | 'available';
 
 export const paths: Record<string, string> = {
-  home: '', about: 'about/', services: 'services/', process: 'process/', contact: 'contact/',
+  home: '', about: 'about/', services: 'services/', process: 'process/', contact: 'contact/', 'project-request': 'project-request/',
   hafez: 'products/hafez/', blog: 'blog/', faq: 'faq/', privacy: 'privacy/', disclaimer: 'disclaimer/',
 };
 
@@ -101,7 +101,7 @@ export const content = {
     },
     privacy: {
       title: 'سیاست حفظ حریم خصوصی', lead: 'این صفحه رفتار فعلی وب‌سایت را توضیح می‌دهد.',
-      body: [ ['داده‌های شخصی', 'این نسخهٔ وب‌سایت فرم تماس، حساب کاربری یا پایگاه دادهٔ اختصاصی ندارد. راه‌های ارتباطی تا زمان ارائه و تأیید اطلاعات واقعی منتشر نمی‌شوند.'], ['تحلیل بازدید', 'وب‌سایت از Cloudflare Web Analytics برای سنجش بازدید و عملکرد صفحه‌ها استفاده می‌کند. این ابزار با اسکریپتی از دامنهٔ Cloudflare بارگذاری می‌شود و داده‌های مربوط به درخواست و زمان بارگذاری صفحه را برای نمایش آمار به Cloudflare می‌فرستد.'], ['کوکی و ترجیح تم', 'اسکریپت تحلیل بازدید برای کارکرد خود از کوکی تبلیغاتی استفاده نمی‌کند. ترجیح تم روشن یا تیره، در صورت انتخاب، فقط در حافظهٔ محلی مرورگر ذخیره می‌شود.'], ['محتوای شخص ثالث', 'وب‌سایت اسکریپت تحلیل را از Cloudflare بارگذاری می‌کند. پیوندهای بیرونی ممکن است تابع سیاست‌های حریم خصوصی مقصد خود باشند.'], ['تغییرات', 'این توضیحات باید هر بار که رفتار جمع‌آوری یا نگهداری داده در سایت تغییر می‌کند، بازبینی و به‌روز شوند.'] ],
+      body: [ ['داده‌های شخصی', 'وب‌سایت حساب کاربری ندارد و خودش اطلاعات شخصی جمع‌آوری نمی‌کند، مگر آنچه خودتان در فرم «ثبت درخواست پروژه» وارد کنید (بخش بعد). راه‌های ارتباطی رسمی در صفحهٔ تماس و فوتر آمده‌اند؛ ارتباط از طریق آن‌ها تابع سیاست حریم خصوصی همان سرویس است.'], ['ثبت درخواست پروژه', 'اگر درخواست پروژه ثبت کنید، اطلاعاتی که خودتان وارد می‌کنید (نام، شماره تماس، جزئیات پروژه و در صورت تمایل بودجه، زمان مورد انتظار و توضیحات) از مرورگر شما به سرور ORAK SYSTEM در api.orak-system.ir ارسال و در آن‌جا نگه‌داری می‌شود. این اطلاعات برای بررسی و پیگیری همان درخواست استفاده می‌شود و به سرویس شخص ثالث ارسال نمی‌شود. محتوای فرم در حافظهٔ مرورگر شما ذخیره نمی‌شود.'], ['تحلیل بازدید', 'وب‌سایت از Cloudflare Web Analytics برای سنجش بازدید و عملکرد صفحه‌ها استفاده می‌کند. این ابزار با اسکریپتی از دامنهٔ Cloudflare بارگذاری می‌شود و داده‌های مربوط به درخواست و زمان بارگذاری صفحه را برای نمایش آمار به Cloudflare می‌فرستد.'], ['کوکی و ترجیح تم', 'اسکریپت تحلیل بازدید برای کارکرد خود از کوکی تبلیغاتی استفاده نمی‌کند. ترجیح تم روشن یا تیره، در صورت انتخاب، فقط در حافظهٔ محلی مرورگر ذخیره می‌شود.'], ['محتوای شخص ثالث', 'وب‌سایت اسکریپت تحلیل را از Cloudflare بارگذاری می‌کند. پیوندهای بیرونی ممکن است تابع سیاست‌های حریم خصوصی مقصد خود باشند.'], ['تغییرات', 'این توضیحات باید هر بار که رفتار جمع‌آوری یا نگهداری داده در سایت تغییر می‌کند، بازبینی و به‌روز شوند.'] ],
     },
     disclaimer: {
       title: 'سلب مسئولیت', lead: 'اطلاعات این وب‌سایت برای معرفی خدمات و محصولات ORAK SYSTEM ارائه می‌شود.',
@@ -167,7 +167,7 @@ export const content = {
     },
     privacy: {
       title: 'Privacy policy', lead: 'This page describes how the current website behaves.',
-      body: [ ['Personal data', 'This version of the website has no contact form, user account, or dedicated database. Contact channels will be published only after verified details are provided.'], ['Analytics', 'The website uses Cloudflare Web Analytics to measure page visits and performance. It loads a script from Cloudflare and sends request and page-load timing data to Cloudflare for reporting.'], ['Cookies and theme preference', 'The analytics script does not use advertising cookies. If selected, the light or dark theme preference is stored only in the browser’s local storage.'], ['Third-party content', 'The site loads its analytics script from Cloudflare. Outbound links may be subject to the destination’s own privacy policy.'], ['Updates', 'Review and update this page whenever the site’s data collection or storage behavior changes.'] ],
+      body: [ ['Personal data', 'The website has no user accounts and does not itself collect personal information, except what you enter yourself in the project request form (next section). Official contact channels are listed on the contact page and in the footer; communication through them is subject to that service’s own privacy policy.'], ['Project request form', 'If you submit a project request, the details you enter (name, phone number, project details and, if you choose, budget, expected delivery time and notes) are sent from your browser to the ORAK SYSTEM server at api.orak-system.ir and kept there. They are used to review and follow up on that request and are not sent to third-party services. The form content is not stored in your browser.'], ['Analytics', 'The website uses Cloudflare Web Analytics to measure page visits and performance. It loads a script from Cloudflare and sends request and page-load timing data to Cloudflare for reporting.'], ['Cookies and theme preference', 'The analytics script does not use advertising cookies. If selected, the light or dark theme preference is stored only in the browser’s local storage.'], ['Third-party content', 'The site loads its analytics script from Cloudflare. Outbound links may be subject to the destination’s own privacy policy.'], ['Updates', 'Review and update this page whenever the site’s data collection or storage behavior changes.'] ],
     },
     disclaimer: {
       title: 'Disclaimer', lead: 'This website introduces ORAK SYSTEM services and products.',
@@ -217,7 +217,7 @@ export function contactChannels(lang: Locale) {
       ? { label: 'Email', href: `mailto:${contact.email}` }
       : null,
     contact.telegram && /^https:\/\/(t\.me|telegram\.me)\/[\w]+\/?$/.test(contact.telegram)
-      ? { label: 'Telegram', href: contact.telegram }
+      ? { label: lang === 'fa' ? 'تلگرام' : 'Telegram', href: contact.telegram }
       : null,
     contact.whatsapp && /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(contact.whatsapp)
       ? { label: 'WhatsApp', href: contact.whatsapp }
