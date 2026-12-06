@@ -137,7 +137,7 @@ img, svg { display: block; }
 
 .container { width: min(100% - 3rem, 1180px); margin-inline: auto; }
 .eyebrow { color: var(--accent); font: 750 .72rem/1.6 var(--sans-en); letter-spacing: .14em; text-transform: uppercase; }
-html[lang="fa"] .eyebrow { letter-spacing: .035em; font-size: .8rem; }
+html[lang="fa"] .eyebrow { font-family: var(--sans-fa); letter-spacing: 0; font-size: .8rem; }
 .section-intro { max-width: 790px; margin-block: 3.2rem 2.4rem; }
 .section-intro h1 { max-width: 15ch; font-size: clamp(2.25rem, 5.2vw, 4.45rem); line-height: 1.13; letter-spacing: -.055em; margin: .55rem 0 1rem; }
 html[lang="fa"] .section-intro h1 { letter-spacing: -.035em; line-height: 1.45; }
