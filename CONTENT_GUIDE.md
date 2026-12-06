@@ -38,7 +38,7 @@ draft: true
 
 ## تماس و شبکه‌های اجتماعی
 
-در `siteConfig.contact` مقادیر `phone`، `email`، `telegram`، `whatsapp` و `socials` متمرکزند. در حال حاضر `email` با نشانی `khajeh.sajad68@gmail.com` و `telegram` با نشانی `https://t.me/SajaDKhajeH` تنظیم شده‌اند و بقیه خالی‌اند. فقط اطلاعات عمومی و تأییدشده را وارد کنید؛ قالب نامعتبر در رابط نمایش داده نمی‌شود. پس از واردکردن راه تماس، بررسی کنید صفحهٔ `/fa/contact/` و `/en/contact/` و فوتر آن را نمایش می‌دهند.
+در `siteConfig.contact` مقادیر `phone`، `email`، `telegram`، `whatsapp` و `socials` متمرکزند. در حال حاضر `phone` با شمارهٔ `09138613836`، `email` با نشانی `khajeh.sajad68@gmail.com` و `telegram` با نشانی `https://t.me/SajaDKhajeH` تنظیم شده‌اند و بقیه خالی‌اند. فقط اطلاعات عمومی و تأییدشده را وارد کنید؛ قالب نامعتبر در رابط نمایش داده نمی‌شود. پس از واردکردن راه تماس، بررسی کنید صفحهٔ `/fa/contact/` و `/en/contact/` و فوتر آن را نمایش می‌دهند.
 
 ## نمونه‌کارها
 

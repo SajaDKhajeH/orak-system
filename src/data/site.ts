@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: { fa: 'فناوری برای ساختن آینده', en: 'Technology for the Future' },
   // Add only verified, public channels. Empty values are intentionally omitted by the UI.
   contact: {
-    phone: '',
+    phone: '09138613836',
     email: 'khajeh.sajad68@gmail.com',
     telegram: 'https://t.me/SajaDKhajeH',
     whatsapp: '',
