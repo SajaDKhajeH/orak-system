@@ -5,7 +5,7 @@ export const siteConfig = {
   // Add only verified, public channels. Empty values are intentionally omitted by the UI.
   contact: {
     phone: '',
-    email: '',
+    email: 'khajeh.sajad68@gmail.com',
     telegram: 'https://t.me/SajaDKhajeH',
     whatsapp: '',
     socials: [] as { label: string; url: string }[],
@@ -47,7 +47,7 @@ export const content = {
       eyebrow: 'ORAK SYSTEM · نرم‌افزار، با نگاه به آینده',
       title: 'ایده‌های بزرگ،\nبا مهندسی دقیق ساخته می‌شوند.',
       intro: 'از نخستین طرح تا محصول قابل استفاده؛ نرم‌افزارهایی می‌سازیم که مسئله‌ای واقعی را با دقت، سادگی و نگاه بلندمدت حل می‌کنند.',
-      discover: 'خدمات ما', productLink: 'آشنایی با اپلیکیشن حافظ',
+      discover: 'خدمات ما',
       note: 'طراحی روشن. مهندسی سنجیده. محصول ماندگار.',
       aboutTitle: 'فناوری باید راه را باز کند.',
       aboutText: 'ORAK SYSTEM برای ساخت راهکارهای نرم‌افزاری شکل گرفته است؛ جایی که شناخت مسئله، طراحی سنجیده و پیاده‌سازی قابل نگهداری در کنار هم قرار می‌گیرند.',
@@ -111,7 +111,7 @@ export const content = {
       eyebrow: 'ORAK SYSTEM · Software, considered for the future',
       title: 'Big ideas deserve\nthoughtful engineering.',
       intro: 'From the first sketch to a working product, we build software that solves real problems with care, clarity, and room to grow.',
-      discover: 'Explore our services', productLink: 'Meet the Hafez app',
+      discover: 'Explore our services',
       note: 'Clear design. Considered engineering. Useful products.',
       aboutTitle: 'Technology should open a path.',
       aboutText: 'ORAK SYSTEM builds software solutions by bringing together a clear understanding of the problem, thoughtful design, and maintainable implementation.',
@@ -212,7 +212,7 @@ export function contactChannels(lang: Locale) {
       ? { label: lang === 'fa' ? 'تلفن' : 'Phone', href: `tel:${contact.phone.replace(/[^+\d]/g, '')}` }
       : null,
     contact.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)
-      ? { label: 'Email', href: `mailto:${contact.email}` }
+      ? { label: lang === 'fa' ? 'ایمیل' : 'Email', href: `mailto:${contact.email}` }
       : null,
     contact.telegram && /^https:\/\/(t\.me|telegram\.me)\/[\w]+\/?$/.test(contact.telegram)
       ? { label: lang === 'fa' ? 'تلگرام' : 'Telegram', href: contact.telegram }

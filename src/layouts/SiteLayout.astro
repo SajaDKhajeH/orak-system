@@ -1,5 +1,6 @@
 ---
 import Brand from '../components/Brand.astro';
+import { projectRequestCopy } from '../data/project-request';
 import { contactChannels, labels, localizedPath, siteConfig, type Locale } from '../data/site';
 import '../styles/global.css';
 
@@ -21,6 +22,7 @@ const otherLang: Locale = lang === 'fa' ? 'en' : 'fa';
 const languagePath = alternatePath ?? localizedPath(otherLang, pageKey);
 const canonical = `${siteConfig.domain}${currentPath}`;
 const channels = contactChannels(lang);
+const requestCta = pageKey === 'project-request' ? null : { href: localizedPath(lang, 'project-request'), label: projectRequestCopy[lang].title };
 const cloudflareAnalyticsToken = 'ae132097d0b04781a1842c2163ecf57f';
 const navItems = [
   ['home', t.nav.home], ['about', t.nav.about], ['services', t.nav.services], ['process', t.nav.process],
@@ -73,6 +75,7 @@ const navItems = [
           ))}
         </nav>
         <div class="header-tools">
+          {requestCta && <a class="header-cta" href={requestCta.href}>{requestCta.label}</a>}
           <a class="language-switch" href={languagePath} lang={otherLang} aria-label={lang === 'fa' ? 'Switch language to English' : 'تغییر زبان به فارسی'}>{t.language}</a>
           <button class="theme-toggle" type="button" aria-label={t.theme} title={t.theme}>
             <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -96,6 +99,7 @@ const navItems = [
       </div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} ORAK SYSTEM</span><span>{siteConfig.tagline[lang]}</span></div>
     </footer>
+    {requestCta && <div class="mobile-cta"><a class="header-cta" href={requestCta.href}>{requestCta.label}</a></div>}
     <script>
       import '../scripts/ui.ts';
     </script>

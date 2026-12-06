@@ -45,7 +45,8 @@ const title = `${titles[page]} — ORAK SYSTEM`;
       <p class="pr-cta"><a class="button button--primary" href={localizedPath(lang, 'project-request')}>{projectRequestCopy[lang].title}<Icon name="arrow" /></a></p>
     </>}
 
-    {page === 'process' && <section class="timeline">{data.steps.map((step: string[], index: number) => <article class="timeline-item"><span class="timeline-number">{String(index + 1).padStart(2, '0')}</span><div><h2>{step[0]}</h2><p>{step[1]}</p></div></article>)}</section>}
+    {page === 'process' && <><section class="timeline">{data.steps.map((step: string[], index: number) => <article class="timeline-item"><span class="timeline-number">{String(index + 1).padStart(2, '0')}</span><div><h2>{step[0]}</h2><p>{step[1]}</p></div></article>)}</section>
+      <p class="pr-cta"><a class="button button--primary" href={localizedPath(lang, 'project-request')}>{projectRequestCopy[lang].title}<Icon name="arrow" /></a></p></>}
 
     {page === 'faq' && <section class="faq-list">{data.items.map((item: string[]) => <details class="faq-item"><summary>{item[0]}</summary><p>{item[1]}</p></details>)}</section>}
 
