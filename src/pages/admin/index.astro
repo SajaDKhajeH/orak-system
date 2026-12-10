@@ -1,0 +1,120 @@
+---
+// Admin panel for the site owner: visit statistics and project requests. A static page; all data comes from the API
+// after signing in (HttpOnly cookie). It is not linked from the site, kept out of the sitemap and marked noindex.
+import { apiBaseUrl } from '../../data/api';
+import { deliveryTimes, projectTypes } from '../../data/project-request';
+import '../../styles/global.css';
+import '../../styles/admin.css';
+
+const labels = {
+  projectTypes: Object.fromEntries(projectTypes.map((t) => [t.id, t.label.fa])),
+  deliveryTimes: Object.fromEntries(deliveryTimes.map((d) => [d.id, d.label.fa])),
+  fields: Object.fromEntries(projectTypes.map((t) => [t.id, Object.fromEntries(t.fields.map((f) => [f.key, {
+    legend: f.legend.fa,
+    options: Object.fromEntries(f.options.map((o) => [o.id, o.label.fa])),
+  }]))])),
+};
+const config = { apiBaseUrl, labels };
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>پنل مدیریت — ORAK SYSTEM</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('orak-theme');
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (_) {}
+    </script>
+  </head>
+  <body class="admin">
+    <noscript><p class="admin-notice">برای استفاده از پنل مدیریت، جاوااسکریپت باید فعال باشد.</p></noscript>
+
+    <section id="login-view" class="admin-login" hidden>
+      <form id="login-form" class="admin-card" autocomplete="on" novalidate>
+        <h1>ورود به پنل مدیریت</h1>
+        <label>نام کاربری<input name="username" type="text" autocomplete="username" required dir="ltr" /></label>
+        <label>کلمه عبور<input name="password" type="password" autocomplete="current-password" required dir="ltr" /></label>
+        <p id="login-error" class="admin-error" role="alert" hidden></p>
+        <button type="submit" class="admin-button admin-button--primary">ورود</button>
+      </form>
+    </section>
+
+    <div id="dashboard-view" hidden>
+      <header class="admin-header">
+        <h1>پنل مدیریت ORAK SYSTEM</h1>
+        <div class="admin-header__tools">
+          <span id="user-name" class="admin-muted"></span>
+          <button type="button" id="logout" class="admin-button">خروج</button>
+        </div>
+      </header>
+
+      <nav class="admin-tabs" role="tablist" aria-label="بخش‌های پنل">
+        <button type="button" role="tab" id="tab-stats" aria-controls="panel-stats" aria-selected="true">آمار بازدید</button>
+        <button type="button" role="tab" id="tab-requests" aria-controls="panel-requests" aria-selected="false" tabindex="-1">درخواست‌های پروژه</button>
+      </nav>
+
+      <main class="admin-main">
+        <p id="global-error" class="admin-error" role="alert" hidden></p>
+
+        <section id="panel-stats" role="tabpanel" aria-labelledby="tab-stats">
+          <div class="admin-toolbar">
+            <label>بازه
+              <select id="stats-days">
+                <option value="7">۷ روز اخیر</option>
+                <option value="30" selected>۳۰ روز اخیر</option>
+                <option value="90">۹۰ روز اخیر</option>
+                <option value="365">یک سال اخیر</option>
+              </select>
+            </label>
+            <label class="admin-check"><input type="checkbox" id="stats-bots" /> شمارش ربات‌ها و خزنده‌ها</label>
+            <button type="button" id="stats-refresh" class="admin-button">بازخوانی</button>
+          </div>
+
+          <div id="stats-cards" class="admin-cards"></div>
+
+          <div class="admin-card">
+            <h2>بازدید روزانه</h2>
+            <div id="stats-chart"></div>
+          </div>
+
+          <div class="admin-grid">
+            <div class="admin-card">
+              <h2>به تفکیک مرورگر</h2>
+              <div id="stats-browsers"></div>
+            </div>
+            <div class="admin-card">
+              <h2>پربازدیدترین صفحه‌ها</h2>
+              <div id="stats-pages"></div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2>به تفکیک آی‌پی و مرورگر</h2>
+            <div id="stats-visitors" class="admin-table-wrap"></div>
+          </div>
+        </section>
+
+        <section id="panel-requests" role="tabpanel" aria-labelledby="tab-requests" hidden>
+          <div id="request-filters" class="admin-filters" role="group" aria-label="فیلتر وضعیت"></div>
+          <div id="request-list"></div>
+          <div class="admin-pager">
+            <button type="button" id="requests-prev" class="admin-button">قبلی</button>
+            <span id="requests-page" class="admin-muted"></span>
+            <button type="button" id="requests-next" class="admin-button">بعدی</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="application/json" id="admin-config" set:html={JSON.stringify(config).replace(/</g, '\\u003c')}></script>
+    <script>
+      import '../../scripts/admin/main.ts';
+    </script>
+  </body>
+</html>

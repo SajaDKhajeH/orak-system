@@ -39,3 +39,7 @@ npm run preview
 ## متغیر محیطی فرم درخواست
 
 `PUBLIC_API_BASE_URL` (اختیاری، زمان build) آدرس API فرم ثبت درخواست را تغییر می‌دهد؛ نمونه در `.env.example`. بدون آن `https://api.orak-system.ir` استفاده می‌شود. برای تست محلی با API لوکال، `PUBLIC_API_BASE_URL=http://localhost:5099` بگذارید و سایت را روی پورت 4321 اجرا کنید (Origin مجاز در CORS توسعه).
+
+## پنل مدیریت
+
+بعد از انتشار `dist/` آدرس `https://orak-system.ir/admin/` باز می‌شود (IIS آدرس `/admin` را به `/admin/` هدایت می‌کند). حساب مدیر و اتصال دیتابیس در backend تنظیم می‌شوند (`../backend/CLAUDE.md`، بخش Admin و Database)؛ هیچ رمزی در این مخزن نیست.

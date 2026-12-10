@@ -1,6 +1,7 @@
 ---
 import Brand from '../components/Brand.astro';
 import { projectRequestCopy } from '../data/project-request';
+import { apiBaseUrl } from '../data/api';
 import { contactChannels, labels, localizedPath, siteConfig, type Locale } from '../data/site';
 import '../styles/global.css';
 
@@ -50,6 +51,7 @@ const navItems = [
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'fa' ? 'fa_IR' : 'en_US'} />
     <meta name="twitter:card" content="summary" />
+    <meta name="orak-api-base" content={apiBaseUrl} />
     {noindex && <meta name="robots" content="noindex,follow" />}
     {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflareAnalyticsToken })}></script>
@@ -102,6 +104,8 @@ const navItems = [
     {requestCta && <div class="mobile-cta"><a class="header-cta" href={requestCta.href}>{requestCta.label}</a></div>}
     <script>
       import '../scripts/ui.ts';
+      import { startVisitBeacon } from '../scripts/visit-beacon.ts';
+      startVisitBeacon();
     </script>
   </body>
 </html>
