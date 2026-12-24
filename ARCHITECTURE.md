@@ -11,6 +11,7 @@ Astro با `output: 'static'`، `trailingSlash: 'always'` و قالب پوشه�
 | `src/pages/` | مسیرها و تولید صفحات استاتیک |
 | `src/layouts/SiteLayout.astro` | قاب HTML، منو، انتخاب زبان، تم، metadata، hreflang و فوتر |
 | `src/components/` | نشان، آیکون‌ها و معرفی عنوان صفحه |
+| `src/assets/portfolio/` | تصاویر نمونه‌کارها؛ در build با `astro:assets` به چند اندازهٔ WebP تبدیل می‌شوند |
 | `src/data/site.ts` | متن‌های دو زبانه، نگاشت مسیرها، خدمات، تماس و تنظیمات محصول |
 | `src/content.config.ts` | schema مجموعهٔ مقاله‌ها |
 | `src/content/blog/` | نوشته‌های Markdown با زبان مشخص در frontmatter |
@@ -32,7 +33,7 @@ CSS variables در `src/styles/global.css` دو تم مستقل را تعریف 
 
 ## تنظیمات و داده‌های خالی
 
-تماس، شبکه‌های اجتماعی و لینک کافه‌بازار در `src/data/site.ts` متمرکزند. اعتبار قالب پیش از نمایش تماس بررسی می‌شود. خالی‌بودن مقصد بازار دکمهٔ دانلود را پنهان می‌کند. نمونه‌کارها در `src/data/portfolio.ts` متمرکزند و در `/[lang]/portfolio/`، صفحهٔ `/[lang]/portfolio/mahya/` و صفحهٔ اصلی (با `PortfolioCards.astro`) نمایش داده می‌شوند. testimonial ایجاد نشده چون هنوز دادهٔ واقعی وجود ندارد.
+تماس، شبکه‌های اجتماعی و لینک کافه‌بازار در `src/data/site.ts` متمرکزند. اعتبار قالب پیش از نمایش تماس بررسی می‌شود. خالی‌بودن مقصد بازار دکمهٔ دانلود را پنهان می‌کند. نمونه‌کارها در `src/data/portfolio.ts` متمرکزند و در `/[lang]/portfolio/`، صفحهٔ اصلی (هر دو با `WorkCard.astro`) و صفحهٔ شرح هر کار (`src/pages/[lang]/portfolio/[slug].astro`) نمایش داده می‌شوند. `ProjectShot.astro` قاب مرورگر و گوشی را دور تصویرها می‌کشد. testimonial ایجاد نشده چون هنوز دادهٔ واقعی وجود ندارد.
 
 ## SEO
 

@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { projects, type ProjectId } from '../data/portfolio';
+import type { Locale } from '../data/site';
+
+interface Props { id: ProjectId; lang: Locale; sizes: string; priority?: boolean }
+const { id, lang, sizes, priority = false } = Astro.props;
+const { desktop, phone, host, text } = projects[id];
+const { desktopAlt, phoneAlt } = text[lang];
+const loading = priority ? 'eager' : 'lazy';
+---
+<div class:list={['shot', phone && 'shot--with-phone']}>
+  <div class="shot__browser">
+    <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">{host}</span></div>
+    <Image src={desktop} alt={desktopAlt} widths={[480, 800, 1200, desktop.width]} sizes={sizes} loading={loading} fetchpriority={priority ? 'high' : undefined} />
+  </div>
+  {phone && phoneAlt && <div class="shot__phone"><Image src={phone} alt={phoneAlt} widths={[240, 480]} sizes="(max-width: 680px) 28vw, 240px" loading={loading} /></div>}
+</div>

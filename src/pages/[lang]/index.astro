@@ -1,8 +1,8 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
-import PortfolioCards from '../../components/PortfolioCards.astro';
-import { portfolio } from '../../data/portfolio';
+import WorkCard from '../../components/WorkCard.astro';
+import { portfolioCopy } from '../../data/portfolio';
 import { projectRequestCopy } from '../../data/project-request';
 import { content, hafezStatusLabel, labels, services, type Locale, siteConfig, localizedPath } from '../../data/site';
 
@@ -13,6 +13,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Locale;
 const c = content[lang].home;
 const t = labels[lang];
+const work = portfolioCopy[lang];
 const homeTitle = `${siteConfig.name} — ${siteConfig.tagline[lang]}`;
 const homeDescription = c.intro;
 const structuredData = {
@@ -64,9 +65,13 @@ const firstSteps = content[lang].process.steps.slice(0, 4);
     </section>
 
     <section class="page-section container page-section--tight">
-      <div class="section-heading"><div><p class="eyebrow">{portfolio[lang].homeEyebrow}</p><h2>{portfolio[lang].homeTitle}</h2></div><p>{portfolio[lang].lead}</p></div>
-      <PortfolioCards lang={lang} headingLevel={3} />
-      <a class="text-link" href={localizedPath(lang, 'portfolio')}>{portfolio[lang].homeAll}<Icon name="arrow" /></a>
+      <div class="section-heading"><div><p class="eyebrow">{work.homeEyebrow}</p><h2>{work.homeTitle}</h2></div><p>{work.homeLead}</p></div>
+      <div class="works">
+        <WorkCard id="shop" lang={lang} wide headingLevel={3} />
+        <WorkCard id="studio" lang={lang} headingLevel={3} />
+        <WorkCard id="mahya" lang={lang} headingLevel={3} />
+      </div>
+      <a class="text-link" href={localizedPath(lang, 'portfolio')}>{work.homeAll}<Icon name="arrow" /></a>
     </section>
 
     <section class="page-section container">

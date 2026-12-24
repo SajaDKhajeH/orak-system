@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import ProjectShot from './ProjectShot.astro';
+import { casePages, isCase, portfolioCopy, projects, type ProjectId } from '../data/portfolio';
+import { localizedPath, type Locale } from '../data/site';
+
+interface Props { id: ProjectId; lang: Locale; wide?: boolean; flip?: boolean; headingLevel?: 2 | 3 }
+const { id, lang, wide = false, flip = false, headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const project = projects[id];
+const text = project.text[lang];
+const copy = portfolioCopy[lang];
+const caseHref = isCase(id) ? localizedPath(lang, casePages[id].pageKey) : undefined;
+const sizes = wide ? '(max-width: 970px) 92vw, 640px' : '(max-width: 680px) 92vw, 540px';
+---
+<article class:list={['work', `project--${id}`, wide && 'work--wide', flip && 'work--flip']}>
+  <ProjectShot id={id} lang={lang} sizes={sizes} />
+  <div class="work__body">
+    <p class="work__tag"><span class="eyebrow">{text.tag}</span>{project.demo && <span class="work__demo">{copy.demo}</span>}</p>
+    <Heading>{text.title}</Heading>
+    <p class="work__summary">{text.summary}</p>
+    {wide && <ul class="work__points">{text.highlights.map((point) => <li>{point}</li>)}</ul>}
+    <div class="work__links">
+      {caseHref && <a class="text-link work__main" href={caseHref} aria-label={`${copy.read}: ${text.title}`}>{copy.read}<Icon name="arrow" /></a>}
+      <a class:list={['work__visit', !caseHref && 'work__main']} href={project.url} rel="external noopener"><span>{copy.visitHost} <bdi dir="ltr">{project.host}</bdi></span><Icon name="external" /></a>
+    </div>
+  </div>
+</article>
