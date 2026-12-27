@@ -24,7 +24,7 @@ const languagePath = alternatePath ?? localizedPath(otherLang, pageKey);
 const canonical = `${siteConfig.domain}${currentPath}`;
 const channels = contactChannels(lang);
 const requestCta = pageKey === 'project-request' ? null : { href: localizedPath(lang, 'project-request'), label: projectRequestCopy[lang].title };
-const isCasePage = pageKey === 'mahya' || pageKey.startsWith('work-');
+const isCasePage = pageKey.startsWith('work-');
 const cloudflareAnalyticsToken = 'ae132097d0b04781a1842c2163ecf57f';
 const navItems = [
   ['about', t.nav.about], ['services', t.nav.services], ['portfolio', t.nav.portfolio], ['process', t.nav.process],

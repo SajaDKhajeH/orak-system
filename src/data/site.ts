@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: { fa: 'فناوری برای ساختن آینده', en: 'Technology for the Future' },
   // Add only verified, public channels. Empty values are intentionally omitted by the UI.
   contact: {
-    phone: '09138613836',
+    phone: '09132391801',
     email: 'khajeh.sajad68@gmail.com',
     telegram: 'https://t.me/SajaDKhajeH',
     whatsapp: '',
@@ -25,7 +25,7 @@ type HafezStatus = 'awaiting-review' | 'available';
 
 export const paths: Record<string, string> = {
   home: '', about: 'about/', services: 'services/', process: 'process/', contact: 'contact/', 'project-request': 'project-request/',
-  portfolio: 'portfolio/', mahya: 'portfolio/mahya/', 'work-shop': 'portfolio/fabric-shop/', 'work-studio': 'portfolio/photo-studio/', hafez: 'products/hafez/', blog: 'blog/', faq: 'faq/', privacy: 'privacy/', disclaimer: 'disclaimer/',
+  portfolio: 'portfolio/', 'work-shop': 'portfolio/fabric-shop/', 'work-studio': 'portfolio/photo-studio/', hafez: 'products/hafez/', blog: 'blog/', faq: 'faq/', privacy: 'privacy/', disclaimer: 'disclaimer/',
 };
 
 export const labels = {

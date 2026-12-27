@@ -1,12 +1,9 @@
 // Owner-approved portfolio content. Add only features that are shipped; planned or preview features stay out.
-// Sources: Mahya = the owner's product site (studiomanagement.ir); the shop and the studio site = the owner's
+// Sources: the Mahya website = the owner's product site (studiomanagement.ir); the shop and the studio site = the owner's
 // request of 2026-12-24 and the documentation of the platform they run on.
 // `demo: true` marks a site that runs with sample names, pictures and prices; the page says so next to it.
 
 import type { ImageMetadata } from 'astro';
-import mahyaAccess from '../assets/portfolio/mahya-access.jpg';
-import mahyaAppointment from '../assets/portfolio/mahya-appointment.jpg';
-import mahyaBooking from '../assets/portfolio/mahya-booking.jpg';
 import mahyaWebsite from '../assets/portfolio/mahya-website.jpg';
 import shopCart from '../assets/portfolio/shop-cart-phone.jpg';
 import shopHome from '../assets/portfolio/shop-home.jpg';
@@ -21,7 +18,7 @@ import studioPhone from '../assets/portfolio/studio-phone.jpg';
 import studioWorks from '../assets/portfolio/studio-works.jpg';
 import type { Locale } from './site';
 
-export type ProjectId = 'shop' | 'studio' | 'mahya' | 'mahyaSite';
+export type ProjectId = 'shop' | 'studio' | 'mahyaSite';
 export type CaseId = Exclude<ProjectId, 'mahyaSite'>;
 
 type Pair = readonly [title: string, text: string];
@@ -48,8 +45,6 @@ export interface CaseText {
   modules: readonly Pair[];
   flowTitle: string;
   flow: readonly Pair[];
-  audienceTitle?: string;
-  audience?: readonly Pair[];
 }
 interface Project {
   /** Address of the running site and the host shown to visitors. */
@@ -65,7 +60,6 @@ interface Project {
 export const casePages: Record<CaseId, { pageKey: string; slug: string }> = {
   shop: { pageKey: 'work-shop', slug: 'fabric-shop' },
   studio: { pageKey: 'work-studio', slug: 'photo-studio' },
-  mahya: { pageKey: 'mahya', slug: 'mahya' },
 };
 export const caseIds = Object.keys(casePages) as CaseId[];
 export const isCase = (id: ProjectId): id is CaseId => id in casePages;
@@ -105,23 +99,6 @@ export const projects: Record<ProjectId, Project> = {
       },
     },
   },
-  mahya: {
-    url: 'https://studiomanagement.ir', host: 'studiomanagement.ir', demo: false, desktop: mahyaBooking,
-    text: {
-      fa: {
-        tag: 'سامانهٔ تحت وب', title: 'محیا؛ مدیریت آتلیهٔ عکاسی و فیلم‌برداری',
-        summary: 'نوبت‌دهی، پروژه‌های عکس و فیلم، امور مالی و مشتریان آتلیه در یک مسیر یکپارچه.',
-        highlights: ['تقویم سالن‌ها، شیفت‌ها و ظرفیت روز', 'پیگیری پروژه از عکاسی تا تحویل', 'فاکتور، پرداخت و دسترسی پرسنل'],
-        desktopAlt: 'صفحهٔ نوبت‌دهی سامانهٔ محیا با سالن‌ها، شیفت‌ها و ظرفیت روز',
-      },
-      en: {
-        tag: 'Web application', title: 'Mahya: studio management for photo and video',
-        summary: 'Booking, photo and film projects, finances and clients in one connected workflow.',
-        highlights: ['Halls, shifts and daily capacity in one calendar', 'Projects tracked from shooting to delivery', 'Invoices, payments and staff access'],
-        desktopAlt: 'Mahya booking screen in Persian, showing halls, shifts and daily capacity',
-      },
-    },
-  },
   mahyaSite: {
     url: 'https://studiomanagement.ir', host: 'studiomanagement.ir', demo: false, desktop: mahyaWebsite,
     text: {
@@ -142,9 +119,9 @@ export const projects: Record<ProjectId, Project> = {
 export const portfolioCopy = {
   fa: {
     title: 'نمونه‌کارها',
-    lead: 'محصولاتی که طراحی و پیاده‌سازی کرده‌ایم: فروشگاه اینترنتی، وب‌سایت و سامانهٔ مدیریت. هر کدام را از نزدیک ببینید.',
+    lead: 'محصولاتی که طراحی و پیاده‌سازی کرده‌ایم: فروشگاه اینترنتی، سایت آتلیه و وب‌سایت معرفی محصول. هر کدام را از نزدیک ببینید.',
     homeEyebrow: 'نمونه‌کارها', homeTitle: 'ساخته‌شده برای کار واقعی', homeAll: 'دیدن همهٔ نمونه‌کارها',
-    homeLead: 'فروشگاه اینترنتی، وب‌سایت و سامانهٔ مدیریت؛ از طراحی تا پیاده‌سازی.',
+    homeLead: 'فروشگاه اینترنتی و وب‌سایت آتلیه؛ از طراحی تا پیاده‌سازی.',
     read: 'شرح نمونه‌کار', visit: 'دیدن سایت', visitHost: 'بازدید از', request: 'پروژه‌ای مشابه می‌خواهید؟',
     demo: 'نسخهٔ نمایشی',
     demoNote: 'فروشگاه پارچه و سایت آتلیه با محتوای نمونه کار می‌کنند؛ نام‌ها، عکس‌ها و قیمت‌ها واقعی نیستند.',
@@ -152,15 +129,15 @@ export const portfolioCopy = {
       shop: 'نام، محصولات و قیمت‌ها نمونه‌اند. پرداخت آزمایشی است و سفارشی ارسال نمی‌شود.',
       studio: 'نام آتلیه، عکس‌ها، فیلم‌ها و نظرها نمونه‌اند.',
     },
-    problem: 'مسئله', showcase: 'از نزدیک', modules: 'راهکار', flow: 'مسیر کار', audience: 'کاربران',
+    problem: 'مسئله', showcase: 'از نزدیک', modules: 'راهکار', flow: 'مسیر کار',
     zoom: 'تصویر در اندازهٔ کامل', more: 'نمونه‌کارهای دیگر',
     closeTitle: 'کار شما چه شکلی است؟', closeText: 'چند خط دربارهٔ نیازتان بنویسید. پس از بررسی، محدوده و مسیر کار را با هم روشن می‌کنیم.',
   },
   en: {
     title: 'Our work',
-    lead: 'Products we have designed and built: an online shop, a studio website and a management system. Take a closer look at each one.',
+    lead: 'Products we have designed and built: an online shop, a studio website and a product website. Take a closer look at each one.',
     homeEyebrow: 'Our work', homeTitle: 'Built for real operations', homeAll: 'See all work',
-    homeLead: 'An online shop, a studio website and a management system, from design to working software.',
+    homeLead: 'An online shop and a studio website, from design to working software.',
     read: 'Read the case study', visit: 'Visit the site', visitHost: 'Visit', request: 'Need something similar?',
     demo: 'Demo',
     demoNote: 'The fabric shop and the studio site run on sample content; names, pictures and prices are not real. All interfaces are in Persian.',
@@ -168,7 +145,7 @@ export const portfolioCopy = {
       shop: 'The name, products and prices are samples. Payment is a test and no order is shipped. The interface is in Persian.',
       studio: 'The studio’s name, photos, films and reviews are samples. The interface is in Persian.',
     },
-    problem: 'The problem', showcase: 'Up close', modules: 'The solution', flow: 'Workflow', audience: 'Who it is for',
+    problem: 'The problem', showcase: 'Up close', modules: 'The solution', flow: 'Workflow',
     zoom: 'Full-size image', more: 'More of our work',
     closeTitle: 'What does your work look like?', closeText: 'Tell us what you need in a few lines. After a first review we settle the scope and the way forward together.',
   },
@@ -310,86 +287,6 @@ export const cases: Record<CaseId, Record<Locale, CaseText>> = {
         ['Ask', 'A short form is filled in and gives a tracking code.'],
         ['Private link', 'The studio picks suitable films and sends the link.'],
         ['Follow up', 'Staff see that the film was watched, and call.'],
-      ],
-    },
-  },
-  mahya: {
-    fa: {
-      title: 'محیا، پشت صحنهٔ منظم برای آتلیه',
-      lead: 'سامانهٔ تحت وب برای مدیریت استودیوهای عکاسی و فیلم‌برداری؛ از اولین رزرو تا تحویل نهایی.',
-      facts: [['محصول', 'محیا'], ['بستر', 'تحت وب'], ['حوزه', 'عکاسی و فیلم‌برداری'], ['نقش ما', 'طراحی و پیاده‌سازی']],
-      problemTitle: 'وقتی کارها پراکنده‌اند',
-      problems: [
-        ['ظرفیتی که دیده نمی‌شود', 'برنامهٔ پراکندهٔ سالن‌ها و تیم، پیشنهاد زمان مناسب به مشتری را سخت می‌کند.'],
-        ['مشتری‌ای که پیگیری نمی‌شود', 'بدون سابقهٔ منظم، ارتباط با مشتری بعد از تحویل پروژه قطع می‌شود.'],
-        ['هزینه‌ای که پنهان می‌ماند', 'فاکتورهای پراکنده و پروژه‌های بی‌وضعیت، دید روشنی از عملکرد نمی‌دهند.'],
-      ],
-      showcaseTitle: 'نگاهی به داخل محیا',
-      showcase: [
-        { image: mahyaAppointment, alt: 'پنجرهٔ ثبت نوبت با تاریخ، ساعت، موضوع و بیعانه', title: 'ثبت نوبت همراه با بیعانه', text: 'مشتری، سالن، تاریخ و ساعت در یک پنجره ثبت می‌شوند و بیعانه همان‌جا گرفته می‌شود.' },
-        { image: mahyaAccess, alt: 'پنجرهٔ تنظیم دسترسی منوها برای یک نقش', title: 'هر نفر، به اندازهٔ مسئولیتش', text: 'دسترسی هر نقش به بخش‌های سامانه جدا تنظیم می‌شود.' },
-      ],
-      modulesTitle: 'یک سامانه برای کل چرخهٔ کار',
-      modules: [
-        ['نوبت‌دهی و سالن', 'تقویم رزرو، شیفت‌ها، ظرفیت سالن‌ها و زمان‌های خالی.'],
-        ['پروژهٔ عکس و فیلم', 'پیگیری عکاسی، انتخاب عکس، روتوش، تدوین، آلبوم و تحویل.'],
-        ['فاکتور و امور مالی', 'فاکتورها، پرداخت‌ها، مانده‌حساب و هزینه‌های مجموعه.'],
-        ['مشتریان و خانواده‌ها', 'پروندهٔ مشتری با سابقهٔ مراجعه، اعضای خانواده و مناسبت‌ها.'],
-        ['پیامک', 'اطلاع‌رسانی مراحل پروژه و ارتباط در مناسبت‌هایی مانند تولد و ماهگرد.'],
-        ['پرسنل و دسترسی‌ها', 'نقش‌ها، وظایف و سطح دسترسی هر نفر متناسب با مسئولیتش.'],
-      ],
-      flowTitle: 'از رزرو تا تحویل خاطره‌ها',
-      flow: [
-        ['ثبت مشتری و نوبت', 'مشتری، سالن، تاریخ و ساعت در یک مسیر مشخص ثبت می‌شوند.'],
-        ['خدمات و پرداخت', 'خدمات انتخابی، فاکتور و پیگیری پرداخت‌ها کنار هم قرار می‌گیرند.'],
-        ['تولید و اطلاع‌رسانی', 'مراحل آماده‌سازی دنبال می‌شوند و مشتری در جریان می‌ماند.'],
-        ['تحویل و ارتباط دوباره', 'پس از تحویل، سابقهٔ مشتری برای ارتباط بعدی در دسترس است.'],
-      ],
-      audienceTitle: 'برای چه آتلیه‌هایی؟',
-      audience: [
-        ['کودک و نوزاد', 'نوبت‌های ماهگرد، سابقهٔ خانواده و پیام‌های مناسبتی.'],
-        ['عروس و داماد', 'پروژه‌های چندمرحله‌ای، تدوین، آلبوم و تسویه.'],
-        ['خانوادگی و پرتره', 'ظرفیت سالن، پروندهٔ مشتری و انتخاب خدمات.'],
-        ['چندخدمتی', 'هماهنگی تیم، مراحل تولید و گزارش‌های مدیریتی.'],
-      ],
-    },
-    en: {
-      title: 'Mahya keeps the studio’s back office in order',
-      lead: 'A web-based management system for photography and videography studios, from the first booking to final delivery.',
-      facts: [['Product', 'Mahya'], ['Platform', 'Web'], ['Industry', 'Photo and video studios'], ['Our role', 'Design and development']],
-      problemTitle: 'When the work is scattered',
-      problems: [
-        ['Capacity nobody sees', 'Separate hall and team schedules make it hard to offer clients a suitable time.'],
-        ['Clients who slip away', 'Without an organised history, contact ends once a project is delivered.'],
-        ['Costs that stay hidden', 'Loose invoices and projects with no status blur the view of performance.'],
-      ],
-      showcaseTitle: 'A look inside Mahya',
-      showcase: [
-        { image: mahyaAppointment, alt: 'New appointment dialog in Persian with date, time, subject and deposit', title: 'An appointment with its deposit', text: 'Client, hall, date and time are recorded in one window, and the deposit is taken in the same step.' },
-        { image: mahyaAccess, alt: 'Persian dialog setting which menus a role can access', title: 'Access that fits the job', text: 'Each role gets its own set of sections in the system.' },
-      ],
-      modulesTitle: 'One system for the whole cycle',
-      modules: [
-        ['Booking and halls', 'Reservation calendar, shifts, hall capacity and open slots.'],
-        ['Photo and film projects', 'Track shooting, photo selection, retouching, editing, albums and delivery.'],
-        ['Invoicing and finance', 'Invoices, payments, balances and studio expenses.'],
-        ['Clients and families', 'Client records with visit history, family members and occasions.'],
-        ['SMS messaging', 'Project updates and messages for birthdays and baby milestones.'],
-        ['Staff and access', 'Roles, tasks and access levels that match each person’s responsibility.'],
-      ],
-      flowTitle: 'From booking to delivered memories',
-      flow: [
-        ['Client and booking', 'Client, hall, date and time are recorded in one clear step.'],
-        ['Services and payment', 'Selected services, invoice and payment follow-up stay together.'],
-        ['Production and updates', 'Preparation stages are tracked and the client stays informed.'],
-        ['Delivery and return', 'After delivery, client history is ready for the next contact.'],
-      ],
-      audienceTitle: 'Studios it serves',
-      audience: [
-        ['Children and newborns', 'Monthly milestones, family history and occasion messages.'],
-        ['Weddings', 'Multi-stage projects, editing, albums and settlement.'],
-        ['Family and portrait', 'Hall capacity, client records and service selection.'],
-        ['Multi-service', 'Team coordination, production stages and management reports.'],
       ],
     },
   },

@@ -16,12 +16,10 @@ const { id } = Astro.props as { id: CaseId };
 const copy = portfolioCopy[lang];
 const project = projects[id];
 const data = cases[id][lang];
-const demoNote = id === 'mahya' ? undefined : copy.demoNotes[id];
+const demoNote = copy.demoNotes[id];
 const others = caseIds.filter((other) => other !== id);
 const url = `${siteConfig.domain}${Astro.url.pathname}`;
-const structuredData = id === 'mahya'
-  ? { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: lang === 'fa' ? 'محیا' : 'Mahya', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url, sameAs: project.url }
-  : { '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.text[lang].title, url, creator: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.domain } };
+const structuredData = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.text[lang].title, url, creator: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.domain } };
 ---
 <SiteLayout lang={lang} pageKey={casePages[id].pageKey} title={`${data.title} — ORAK SYSTEM`} description={data.lead} structuredData={structuredData}>
   <main id="main" class:list={['case', `project--${id}`]}>
@@ -35,7 +33,7 @@ const structuredData = id === 'mahya'
             <a class="button case-hero__visit" href={project.url} rel="external noopener">{copy.visit}<Icon name="external" /></a>
             <a class="button button--ghost" href={localizedPath(lang, 'project-request')}>{copy.request}</a>
           </div>
-          {demoNote && <p class="case-hero__demo"><strong>{copy.demo}.</strong> {demoNote}</p>}
+          <p class="case-hero__demo"><strong>{copy.demo}.</strong> {demoNote}</p>
         </div>
         <ProjectShot id={id} lang={lang} sizes="(max-width: 970px) 92vw, 1000px" priority />
       </div>
@@ -73,11 +71,6 @@ const structuredData = id === 'mahya'
         <div class="steps-strip">{data.flow.map(([title, text]) => <article class="step-mini"><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 
-      {data.audience && <section class="page-section page-section--tight">
-        <div class="section-heading"><div><p class="eyebrow">{copy.audience}</p><h2>{data.audienceTitle}</h2></div></div>
-        <div class="values-grid">{data.audience.map(([title, text]) => <article class="value-card"><h3>{title}</h3><p>{text}</p></article>)}</div>
-      </section>}
-
       <section class="intro-band">
         <h2>{copy.closeTitle}</h2>
         <div>
@@ -91,7 +84,7 @@ const structuredData = id === 'mahya'
 
       <section class="page-section case-more">
         <div class="section-heading"><h2>{copy.more}</h2></div>
-        <div class="works">{others.map((other) => <WorkCard id={other} lang={lang} headingLevel={3} />)}</div>
+        <div class="works">{others.map((other) => <WorkCard id={other} lang={lang} wide={others.length === 1} headingLevel={3} />)}</div>
       </section>
     </div>
   </main>

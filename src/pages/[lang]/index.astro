@@ -68,8 +68,7 @@ const firstSteps = content[lang].process.steps.slice(0, 4);
       <div class="section-heading"><div><p class="eyebrow">{work.homeEyebrow}</p><h2>{work.homeTitle}</h2></div><p>{work.homeLead}</p></div>
       <div class="works">
         <WorkCard id="shop" lang={lang} wide headingLevel={3} />
-        <WorkCard id="studio" lang={lang} headingLevel={3} />
-        <WorkCard id="mahya" lang={lang} headingLevel={3} />
+        <WorkCard id="studio" lang={lang} wide flip headingLevel={3} />
       </div>
       <a class="text-link" href={localizedPath(lang, 'portfolio')}>{work.homeAll}<Icon name="arrow" /></a>
     </section>
