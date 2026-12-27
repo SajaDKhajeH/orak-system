@@ -1,10 +1,9 @@
 // Owner-approved portfolio content. Add only features that are shipped; planned or preview features stay out.
-// Sources: the Mahya website = the owner's product site (studiomanagement.ir); the shop and the studio site = the owner's
+// Sources: the shop and the studio site = the owner's
 // request of 2026-12-24 and the documentation of the platform they run on.
 // `demo: true` marks a site that runs with sample names, pictures and prices; the page says so next to it.
 
 import type { ImageMetadata } from 'astro';
-import mahyaWebsite from '../assets/portfolio/mahya-website.jpg';
 import shopCart from '../assets/portfolio/shop-cart-phone.jpg';
 import shopHome from '../assets/portfolio/shop-home.jpg';
 import shopList from '../assets/portfolio/shop-list.jpg';
@@ -18,8 +17,9 @@ import studioPhone from '../assets/portfolio/studio-phone.jpg';
 import studioWorks from '../assets/portfolio/studio-works.jpg';
 import type { Locale } from './site';
 
-export type ProjectId = 'shop' | 'studio' | 'mahyaSite';
-export type CaseId = Exclude<ProjectId, 'mahyaSite'>;
+export type ProjectId = 'shop' | 'studio';
+/** Projects with a case study. Exclude an id here to show it as a card only. */
+export type CaseId = ProjectId;
 
 type Pair = readonly [title: string, text: string];
 export interface Shot { image: ImageMetadata; alt: string }
@@ -99,27 +99,12 @@ export const projects: Record<ProjectId, Project> = {
       },
     },
   },
-  mahyaSite: {
-    url: 'https://studiomanagement.ir', host: 'studiomanagement.ir', demo: false, desktop: mahyaWebsite,
-    text: {
-      fa: {
-        tag: 'وب‌سایت معرفی محصول', title: 'وب‌سایت محیا',
-        summary: 'صفحهٔ معرفی سامانه با شرح امکانات، تصاویر محیط، پرسش‌های متداول و درخواست دمو.',
-        highlights: [], desktopAlt: 'بخش نخست وب‌سایت معرفی محیا',
-      },
-      en: {
-        tag: 'Product website', title: 'The Mahya website',
-        summary: 'A Persian product site with features, screenshots, FAQ and demo requests.',
-        highlights: [], desktopAlt: 'Opening section of the Persian Mahya product website',
-      },
-    },
-  },
 };
 
 export const portfolioCopy = {
   fa: {
     title: 'نمونه‌کارها',
-    lead: 'محصولاتی که طراحی و پیاده‌سازی کرده‌ایم: فروشگاه اینترنتی، سایت آتلیه و وب‌سایت معرفی محصول. هر کدام را از نزدیک ببینید.',
+    lead: 'محصولاتی که طراحی و پیاده‌سازی کرده‌ایم: فروشگاه اینترنتی و سایت آتلیه. هر کدام را از نزدیک ببینید.',
     homeEyebrow: 'نمونه‌کارها', homeTitle: 'ساخته‌شده برای کار واقعی', homeAll: 'دیدن همهٔ نمونه‌کارها',
     homeLead: 'فروشگاه اینترنتی و وب‌سایت آتلیه؛ از طراحی تا پیاده‌سازی.',
     read: 'شرح نمونه‌کار', visit: 'دیدن سایت', visitHost: 'بازدید از', request: 'پروژه‌ای مشابه می‌خواهید؟',
@@ -135,7 +120,7 @@ export const portfolioCopy = {
   },
   en: {
     title: 'Our work',
-    lead: 'Products we have designed and built: an online shop, a studio website and a product website. Take a closer look at each one.',
+    lead: 'Products we have designed and built: an online shop and a studio website. Take a closer look at each one.',
     homeEyebrow: 'Our work', homeTitle: 'Built for real operations', homeAll: 'See all work',
     homeLead: 'An online shop and a studio website, from design to working software.',
     read: 'Read the case study', visit: 'Visit the site', visitHost: 'Visit', request: 'Need something similar?',
