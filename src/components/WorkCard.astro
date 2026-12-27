@@ -19,7 +19,7 @@ const sizes = wide ? '(max-width: 970px) 92vw, 640px' : '(max-width: 680px) 92vw
     <p class="work__tag"><span class="eyebrow">{text.tag}</span>{project.demo && <span class="work__demo">{copy.demo}</span>}</p>
     <Heading>{text.title}</Heading>
     <p class="work__summary">{text.summary}</p>
-    {wide && <ul class="work__points">{text.highlights.map((point) => <li>{point}</li>)}</ul>}
+    {wide && text.highlights.length > 0 && <ul class="work__points">{text.highlights.map((point) => <li>{point}</li>)}</ul>}
     <div class="work__links">
       {caseHref && <a class="text-link work__main" href={caseHref} aria-label={`${copy.read}: ${text.title}`}>{copy.read}<Icon name="arrow" /></a>}
       <a class:list={['work__visit', !caseHref && 'work__main']} href={project.url} rel="external noopener"><span>{copy.visitHost} <bdi dir="ltr">{project.host}</bdi></span><Icon name="external" /></a>

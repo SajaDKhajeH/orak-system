@@ -315,7 +315,6 @@ html[dir="rtl"] .faq-item summary { padding: 1.25rem 0 1.25rem 2.2rem; }
 /* Portfolio: every project keeps one deep colour of its own on its cards and its case study. */
 .project--shop { --stage: #1d4a5a; }
 .project--studio { --stage: #4b3519; }
-.project--mahya { --stage: #16304f; }
 .project--mahyaSite { --stage: #0f4a3b; }
 .shot { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 11; background: linear-gradient(200deg, color-mix(in srgb, var(--stage) 82%, #fff), var(--stage) 70%); }
 .shot__browser { position: absolute; inset-block-start: 9%; left: 7%; inline-size: 86%; overflow: hidden; border-radius: .7rem; background: #fff; box-shadow: 0 24px 50px rgba(0, 0, 0, .32); }
